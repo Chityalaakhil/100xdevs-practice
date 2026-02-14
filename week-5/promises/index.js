@@ -12,11 +12,17 @@ let filename1 = "a.txt";
 
 // console.log("outer log", data)
 
+
+
 // promisifying reading file
 function readFilepromisified() {
     return new Promise(function(resolve, reject) {
-        fs.readFile(filename1, "utf-8", function() {
-            
+        fs.readFile(filename1, "utf-8", function(err, data) {
+            if(err) {
+                reject("[ERROR]: error reading file "+ filename1)
+            } else {
+                resolve(data)
+            }
         })
     });
 }
@@ -24,11 +30,11 @@ function readFilepromisified() {
 
 function main() {
     readFilepromisified()
-        .then(function() {
-            console.log("Read a.txt file contents")
+        .then(function(data) {
+            console.log("Read a.txt \n", data)
         })
-        .catch(function() {
-            console.log("error caught in promise catch while reading file")
+        .catch(function(err) {
+            console.log("error caught in promise catch while reading file \n", err)
         })
         .finally(function() {
             console.log("finally block")
